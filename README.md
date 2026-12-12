@@ -6,7 +6,7 @@
 
 **A Modern, Zero-Install 3D OpenFOAM CFD Visualization & Cinematic Rendering Studio**
 
-[![Download Latest Release](https://img.shields.io/badge/Download-FlowStudio%20v1.0.0%20(Windows%20x64)-0284c7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ymg2007/FlowStudio/releases/latest/download/WindsimPlus.FlowStudio.exe)
+[![Download Latest Release](https://img.shields.io/badge/Download-FlowStudio%20v1.1.0%20(Windows%20x64)-0284c7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ymg2007/FlowStudio/releases/latest/download/WindsimPlus.FlowStudio.exe)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-1e293b?style=for-the-badge)](https://github.com/ymg2007/FlowStudio/releases/latest)
 [![OpenFOAM](https://img.shields.io/badge/OpenFOAM-v8%20%7C%20v2206--v2606-0f766e?style=for-the-badge)](https://github.com/ymg2007/FlowStudio)
 [![Language](https://img.shields.io/badge/UI-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-6366f1?style=for-the-badge)](README_CN.md)
@@ -30,7 +30,7 @@ Traditional CFD post-processors like ParaView are powerful, but setting up publi
 ### Key Highlights
 
 - **Zero-Install Single Executable (~47 MB)** — Self-contained Windows x64 `WinExe` with no console window, no runtime installation, and no external folders created on disk. Double-click and go.
-- **Native OpenFOAM `polyMesh` Engine (ParaView-Grade Accuracy)** — Directly reads ASCII, binary, and `.gz` OpenFOAM `polyMesh` (`points`, `faces`, `owner`, `neighbour`, `boundary`) and time-step fields. Watertight exact polyhedron slicing with `Point-Smooth` and `Cell-Flat` modes, zero-gap handling on `snappyHexMesh` refinement interfaces, and one-click **ParaView `.vtp` export**.
+- **Native OpenFOAM `polyMesh` & Decomposed Case (`processor0..N-1`) Engine** — Directly reads ASCII, binary, and `.gz` OpenFOAM `polyMesh` and time-step fields — **including parallel decomposed cases (`processor0..N-1`) without running `reconstructPar`!** Automatically welds inter-processor vertices, merges twin `processor` patches into internal faces (zero seam artifacts, zero fake internal walls), and supports ParaView-style `Auto / Reconstructed / Decomposed` switching. Watertight exact polyhedron slicing with `Point-Smooth` / `Cell-Flat` modes and one-click **ParaView `.vtp` export**.
 - **Building & Wall Surface Field Contours** — Render physical fields directly on building facades and indoor walls (`Cp`, `p`, `T_C`, `wallHeatFlux`, `yPlus`, `wallShearStress`, `|U|`, etc.) with crisp 90° edges, back-face indoor cutaway mode, and live barycentric hover probing.
 - **Multi-Slice Manager (Up to 8 Simultaneous Slices)** — Combine multiple orthogonal X / Y / Z slices in one viewport with independent field, colormap, range, opacity, sharp single-layer isolines, and original polyMesh wireframe edges.
 - **Per-Layer Independent Physical Fields (Zero Conflict)** — Inspect `T_C` or `k` on Slice #1, `Yv` on Slice #2, `|U|` on 3D Streamlines, `Cp` on Building Surfaces, and `Vorticity` on 3D Isosurfaces simultaneously. Top-bar categorized search popover handles 15–25+ fields effortlessly, and the bottom **Layer Legend** bar lets you switch active colorbars with a single click.
@@ -52,8 +52,13 @@ Render outdoor wind pressure coefficient (`Cp`) or indoor wall heat flux (`wallH
 
 ![Outdoor Twin Towers Surface Cp Contour & Multi-Slice](docs/images/urban-surface-cp-multislice.png)
 
-### Quick Local Case Opening & Persistent Recent History
-Reopen recent local OpenFOAM cases in one click from either the top-bar dropdown or the Open Case modal:
+### Native Decomposed Case Support (`processor0..N-1`, No `reconstructPar` Needed)
+Directly load parallel OpenFOAM runs in `Auto` or `Decomposed` mode — even unreconstructed intermediate time steps (e.g., `t = 1300` across 4 processors) render seamlessly across partition boundaries with zero seam lines and one-click switching between Decomposed and Reconstructed modes:
+
+![Native 4-Processor Decomposed Case Seamless Slicing & Wall Heat Flux](docs/images/decomposed-4procs.png)
+
+### Quick Local Case Opening, Case Type Switcher & Recent History
+Choose `Auto / Reconstructed / Decomposed` when opening local OpenFOAM cases or reopen recent cases in one click:
 
 ![Open Local OpenFOAM Case Modal & Recent Cases](docs/images/open-case-modal.png)
 
@@ -80,6 +85,9 @@ Download the standalone Windows executable directly from GitHub Releases:
 # Launch directly into a specific OpenFOAM case in English
 .\WindsimPlus.FlowStudio.exe --case "F:\OpenFOAM\my_case" --lang en
 
+# Force loading parallel processor0..N-1 directories without reconstructPar
+.\WindsimPlus.FlowStudio.exe --case "F:\OpenFOAM\parallel_case" --decomposed --lang en
+
 # Launch in Simplified Chinese on a custom port
 .\WindsimPlus.FlowStudio.exe --port 5200 --lang zh
 ```
@@ -91,6 +99,7 @@ Download the standalone Windows executable directly from GitHub Releases:
 | Category | Supported Formats & Fields |
 | :--- | :--- |
 | **OpenFOAM Versions** | OpenFOAM 8 (blueCFD-Core), OpenFOAM.org v9–v12, ESI OpenFOAM v2006–v2606 |
+| **Case Types** | Reconstructed cases & **Decomposed parallel cases (`processor0..N-1`)** with or without `*ProcAddressing` |
 | **Mesh & Field Formats** | `ascii`, `binary` (`float32` / `float64`), and `.gz` compressed `polyMesh` & time-step files |
 | **Volume Fields** | `U` (auto-derives `|U|`, `Ux`, `Uy`, `Uz`, `Vorticity`, `WindSpeedRatio`), `p`, `p_rgh`, `T` (auto-derives `T_C`), `k`, `omega`, `epsilon`, `nut`, `alphat`, `Yv`, `H2O`, `RH`, `age`, `CO2`, `PMV`, `PPD`, and arbitrary custom `volScalarField`s |
 | **Surface / Wall Fields** | `Cp` (auto-derived wind pressure coefficient), `wallHeatFlux`, `yPlus`, `wallShearStress`, `T_C`, `p`, `|U|`, and boundary-only fields |
@@ -111,11 +120,11 @@ Download the standalone Windows executable directly from GitHub Releases:
 
 ---
 
-## Release Verification (v1.0.0)
+## Release Verification (v1.1.0)
 
 | File | Size | SHA-256 |
 | :--- | ---: | :--- |
-| `WindsimPlus.FlowStudio.exe` | 49,565,913 bytes (47.3 MB) | `df85bcf7a4a6191a322d47ca055e0eff7b960f98b3cfd98146a299fd6b095da0` |
+| `WindsimPlus.FlowStudio.exe` | 49,580,678 bytes (47.3 MB) | `10f3579f3a2868b6f9f163c7553ccb5b46ff38a07de68d8343d2d898faa2911e` |
 
 Verify on Windows PowerShell:
 ```powershell

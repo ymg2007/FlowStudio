@@ -6,7 +6,7 @@
 
 **现代化、免安装的 OpenFOAM 3D CFD 可视化与电影级渲染平台**
 
-[![下载最新版](https://img.shields.io/badge/立即下载-FlowStudio%20v1.0.0%20(Windows%20x64)-0284c7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ymg2007/FlowStudio/releases/latest/download/WindsimPlus.FlowStudio.exe)
+[![下载最新版](https://img.shields.io/badge/立即下载-FlowStudio%20v1.1.0%20(Windows%20x64)-0284c7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ymg2007/FlowStudio/releases/latest/download/WindsimPlus.FlowStudio.exe)
 [![支持平台](https://img.shields.io/badge/平台-Windows%2010%2F11%20x64-1e293b?style=for-the-badge)](https://github.com/ymg2007/FlowStudio/releases/latest)
 [![OpenFOAM](https://img.shields.io/badge/OpenFOAM-v8%20%7C%20v2206--v2606-0f766e?style=for-the-badge)](https://github.com/ymg2007/FlowStudio)
 [![双语支持](https://img.shields.io/badge/界面语言-简体中文%20%7C%20English-6366f1?style=for-the-badge)](README.md)
@@ -30,7 +30,7 @@ ParaView 等传统后处理工具功能强大，但日常做汇报级建筑风�
 ### 核心特性一览
 
 - **单文件免安装独立 `.exe`（约 47 MB）**：自包含 Windows 64 位纯 GUI 程序（`WinExe`），启动无控制台黑框、无需安装 .NET 运行时或 ParaView、运行不在同级生成任何杂乱文件夹，关闭窗口自动释放后台进程。
-- **原生 OpenFOAM `polyMesh` 精确水密引擎**：直接读取 ASCII / Binary / `.gz` 压缩网格与时间步场数据，支持 `Point-Smooth` 平滑插值与 `Cell-Flat` 原始单元着色，在 `snappyHexMesh` 加密过渡层实现零空洞水密切片，并支持一键导出标准 **ParaView `.vtp`** 文件。
+- **原生 OpenFOAM `polyMesh` 与并行分区（Decomposed Case）无缝引擎**：直接读取 ASCII / Binary / `.gz` 压缩网格与时间步数据，**全面支持 `processor0..N-1` 并行分区算例免 `reconstructPar` 直接可视化**！自动焊接跨分区节点并将 `processor` 孪生交界面合并为标准内部面（跨分区切面、等值线、流线与表面云图零接缝、零假隔墙），支持 `自动 / 已重构 / 并行分区` 自由切换及一键导出标准 **ParaView `.vtp`** 文件。
 - **建筑与围护结构表面物理场云图**：支持室外风压系数 `Cp`、静压 `p`、室内摄氏温度 `T_C`、壁面热流密度 `wallHeatFlux`、`yPlus`、`wallShearStress` 等体场与纯壁面场；保留 90° 建筑硬棱法线、支持室内单面剖切透视与悬停精确探针。
 - **任意多切面管理器（1–8 切面）**：同屏叠加多张 X / Y / Z 正交切面，每张切面可独立控制物理场、色带、值域、不透明度、锐利单层等值线与原始多面体网格线框。
 - **全图层独立物理场解耦（零变量冲突）**：同一画面中可让「切面 #1 看 `T_C`、切面 #2 看 `k`、3D 流线看 `|U|`、建筑立面看 `Cp`、3D 等值面看 `Vorticity`」。顶栏「全部场分类搜索浮层」轻松驾驭 15–25+ 物理场，底部「图层色标胶囊栏」一键切换对应色标。
@@ -52,8 +52,13 @@ ParaView 等传统后处理工具功能强大，但日常做汇报级建筑风�
 
 ![室外双塔立面风压 Cp 与多切面](docs/images/urban-surface-cp-multislice.png)
 
-### 快速打开本地算例与最近打开历史
-顶栏下拉与「打开算例」弹窗双入口持久化记录最近算例，一键直达：
+### 原生并行分区算例（`processor0..N-1`，免 `reconstructPar`）
+多线程并行加载全部分区网格与场文件，哪怕是尚未重构的中间演化时间步（如 4 分区算例中的 `t = 1300`），跨分区切面、等值线、流线与壁面热流同样 100% 无缝连续，并支持一键在并行分区与已重构模式间切换：
+
+![4 分区并行算例免重构无缝切面与壁面热流](docs/images/decomposed-4procs.png)
+
+### 快速打开本地算例、算例模式切换与最近历史
+弹窗支持 `自动 / 已重构 / 并行分区` 三态选择，并自动记录最近算例与分区数量标签：
 
 ![打开本地算例与最近打开历史弹窗](docs/images/open-case-modal.png)
 
@@ -80,6 +85,9 @@ ParaView 等传统后处理工具功能强大，但日常做汇报级建筑风�
 # 直接加载指定本地 OpenFOAM 算例（中文界面）
 .\WindsimPlus.FlowStudio.exe --case "F:\OpenFOAM\my_case" --lang zh
 
+# 强制免 reconstructPar 直接加载并行分区 processor0..N-1
+.\WindsimPlus.FlowStudio.exe --case "F:\OpenFOAM\parallel_case" --decomposed --lang zh
+
 # 以纯英文出海界面启动，指定自定义端口
 .\WindsimPlus.FlowStudio.exe --port 5200 --lang en
 ```
@@ -91,6 +99,7 @@ ParaView 等传统后处理工具功能强大，但日常做汇报级建筑风�
 | 类别 | 支持范围 |
 | :--- | :--- |
 | **OpenFOAM 版本** | OpenFOAM 8 (blueCFD-Core)、OpenFOAM.org v9–v12、ESI OpenFOAM v2006–v2606 |
+| **算例形态** | 已重构算例 & **并行分区算例（`processor0..N-1`，支持有无 `*ProcAddressing` 双路径）** |
 | **网格与场文件格式** | `ascii`、`binary`（`float32` / `float64`）及 `.gz` 压缩格式的 `polyMesh` 与时间步结果 |
 | **体物理场** | `U`（自动派生 `|U|`、`Ux`、`Uy`、`Uz`、`Vorticity`、`WindSpeedRatio`）、`p`、`p_rgh`、`T`（自动派生 `T_C`）、`k`、`omega`、`epsilon`、`nut`、`alphat`、`Yv`、`H2O`、`RH`、`age`、`CO2`、`PMV`、`PPD` 及任意自定义标量场 |
 | **建筑/壁面表面场** | `Cp`（自动派生风压系数）、`wallHeatFlux`、`yPlus`、`wallShearStress`、`T_C`、`p`、`|U|` 及纯边界物理场 |
@@ -111,11 +120,11 @@ ParaView 等传统后处理工具功能强大，但日常做汇报级建筑风�
 
 ---
 
-## 版本校验（v1.0.0）
+## 版本校验（v1.1.0）
 
 | 文件名 | 文件大小 | SHA-256 校验值 |
 | :--- | ---: | :--- |
-| `WindsimPlus.FlowStudio.exe` | 49,565,913 字节 (47.3 MB) | `df85bcf7a4a6191a322d47ca055e0eff7b960f98b3cfd98146a299fd6b095da0` |
+| `WindsimPlus.FlowStudio.exe` | 49,580,678 字节 (47.3 MB) | `10f3579f3a2868b6f9f163c7553ccb5b46ff38a07de68d8343d2d898faa2911e` |
 
 校验命令：
 ```powershell
