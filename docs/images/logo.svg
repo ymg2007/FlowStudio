@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- 深海影棚圆角底板渐变 -->
+    <linearGradient id="bgGrad" x1="18" y1="14" x2="238" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#112C54"/>
+      <stop offset="48%" stop-color="#0A1B36"/>
+      <stop offset="100%" stop-color="#050D1C"/>
+    </linearGradient>
+
+    <!-- 中心微弱氛围青光 -->
+    <radialGradient id="coreGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050D1C" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 外框极光描边 -->
+    <linearGradient id="borderGrad" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.7"/>
+    </linearGradient>
+
+    <!-- 顶部玻璃高光 -->
+    <linearGradient id="topSheen" x1="128" y1="12" x2="128" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 建筑晶体各面材质渐变 -->
+    <linearGradient id="bTop" x1="88" y1="68" x2="152" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="bLeft" x1="78" y1="90" x2="120" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="bRight" x1="122" y1="88" x2="168" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <!-- 副塔材质 -->
+    <linearGradient id="subTop" x1="148" y1="120" x2="192" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <linearGradient id="subLeft" x1="142" y1="136" x2="170" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="subRight" x1="168" y1="136" x2="196" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0B142B"/>
+    </linearGradient>
+
+    <!-- CFD Turbo 主流线光谱渐变（青 -> 翠绿 -> 琥珀金 -> 炽橙红） -->
+    <linearGradient id="flowMain" x1="26" y1="166" x2="228" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="32%" stop-color="#22D3EE"/>
+      <stop offset="58%" stop-color="#34D399"/>
+      <stop offset="82%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+
+    <!-- CFD 次级高速亮青流线 -->
+    <linearGradient id="flowCyan" x1="30" y1="112" x2="226" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="72%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+
+    <!-- CFD 尾流暖橙脉冲流线 -->
+    <linearGradient id="flowWarm" x1="42" y1="202" x2="224" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.5"/>
+      <stop offset="45%" stop-color="#34D399"/>
+      <stop offset="78%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+
+    <!-- 柔和发光滤镜 -->
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="badgeClip">
+      <rect x="10" y="10" width="236" height="236" rx="56"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. 主圆角底板 -->
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#bgGrad)"/>
+  <g clip-path="url(#badgeClip)">
+    <rect x="10" y="10" width="236" height="236" fill="url(#coreGlow)"/>
+    <!-- 顶部玻璃弧形高光 -->
+    <ellipse cx="128" cy="24" rx="116" ry="52" fill="url(#topSheen)"/>
+
+    <!-- 底部精密工程网格提示线 -->
+    <path d="M26 202 L128 242 L230 202" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="2"/>
+    <path d="M56 188 L128 216 L200 188" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="2"/>
+
+    <!-- 2. 后景绕流流线（从建筑后方穿过的青色流线，建立真 3D 前后纵深） -->
+    <path d="M24 128 C66 86, 108 42, 166 56 C198 64, 212 88, 228 74"
+          fill="none" stroke="url(#flowCyan)" stroke-width="11" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- 3. 中心 3D 等轴测建筑晶体（主塔 + 副塔） -->
+    <!-- 主塔投影底座 -->
+    <polygon points="118,214 68,186 118,160 168,186" fill="#020617" opacity="0.62"/>
+    <!-- 主塔左迎风面 -->
+    <polygon points="74,94 118,118 118,208 74,184" fill="url(#bLeft)"/>
+    <!-- 主塔右背风面 -->
+    <polygon points="118,118 162,94 162,184 118,208" fill="url(#bRight)"/>
+    <!-- 主塔顶面 -->
+    <polygon points="118,70 162,94 118,118 74,94" fill="url(#bTop)"/>
+    <!-- 主塔锋利晶体棱线 -->
+    <path d="M74 94 L118 118 L162 94 M118 118 L118 208" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-linejoin="round" opacity="0.82"/>
+
+    <!-- 副塔（右前裙楼） -->
+    <polygon points="140,142 168,158 168,212 140,196" fill="url(#subLeft)"/>
+    <polygon points="168,158 196,142 196,196 168,212" fill="url(#subRight)"/>
+    <polygon points="168,126 196,142 168,158 140,142" fill="url(#subTop)"/>
+    <path d="M140 142 L168 158 L196 142 M168 158 L168 212" fill="none" stroke="#E0F2FE" stroke-width="1.8" stroke-linejoin="round" opacity="0.78"/>
+
+    <!-- 4. 前景主 CFD 光谱流线（Turbo 色带强动势 S 曲线，极具一眼辨识度） -->
+    <path d="M22 170 C62 164, 88 122, 128 96 C164 72, 190 92, 224 62"
+          fill="none" stroke="url(#flowMain)" stroke-width="16" stroke-linecap="round" filter="url(#softGlow)"/>
+    <!-- 主流线内部高亮纤芯 -->
+    <path d="M36 166 C74 156, 98 116, 134 93 C166 73, 192 90, 220 65"
+          fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- 前景低层尾流暖流线 -->
+    <path d="M38 204 C84 202, 118 176, 158 168 C186 162, 206 176, 226 154"
+          fill="none" stroke="url(#flowWarm)" stroke-width="11" stroke-linecap="round" filter="url(#softGlow)"/>
+
+    <!-- 5. 发光流体脉冲粒子节点 -->
+    <circle cx="222" cy="63" r="10.5" fill="#F97316" opacity="0.4" filter="url(#softGlow)"/>
+    <circle cx="222" cy="63" r="6.2" fill="#FFFBEB"/>
+
+    <circle cx="128" cy="96" r="8.5" fill="#34D399" opacity="0.45" filter="url(#softGlow)"/>
+    <circle cx="128" cy="96" r="4.6" fill="#FFFFFF"/>
+
+    <circle cx="224" cy="155" r="7.5" fill="#FB7185" opacity="0.42" filter="url(#softGlow)"/>
+    <circle cx="224" cy="155" r="4.2" fill="#FFF1F2"/>
+  </g>
+
+  <!-- 6. 精致极光外描边 -->
+  <rect x="11.25" y="11.25" width="233.5" height="233.5" rx="54.75" fill="none" stroke="url(#borderGrad)" stroke-width="2.5"/>
+</svg>
