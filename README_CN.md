@@ -6,7 +6,7 @@
 
 **现代化、免安装的 OpenFOAM 3D CFD 可视化与电影级渲染平台**
 
-[![下载最新版](https://img.shields.io/badge/立即下载-FlowStudio%20v1.1.0%20(Windows%20x64)-0284c7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ymg2007/FlowStudio/releases/latest/download/WindsimPlus.FlowStudio.exe)
+[![下载最新版](https://img.shields.io/badge/立即下载-FlowStudio%20v1.1.1%20(Windows%20x64)-0284c7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ymg2007/FlowStudio/releases/latest/download/WindsimPlus.FlowStudio.exe)
 [![支持平台](https://img.shields.io/badge/平台-Windows%2010%2F11%20x64-1e293b?style=for-the-badge)](https://github.com/ymg2007/FlowStudio/releases/latest)
 [![OpenFOAM](https://img.shields.io/badge/OpenFOAM-v8%20%7C%20v2206--v2606-0f766e?style=for-the-badge)](https://github.com/ymg2007/FlowStudio)
 [![双语支持](https://img.shields.io/badge/界面语言-简体中文%20%7C%20English-6366f1?style=for-the-badge)](README.md)
@@ -120,11 +120,11 @@ ParaView 等传统后处理工具功能强大，但日常做汇报级建筑风�
 
 ---
 
-## 版本校验（v1.1.0）
+## 版本校验（v1.1.1）
 
 | 文件名 | 文件大小 | SHA-256 校验值 |
 | :--- | ---: | :--- |
-| `WindsimPlus.FlowStudio.exe` | 49,580,678 字节 (47.3 MB) | `10f3579f3a2868b6f9f163c7553ccb5b46ff38a07de68d8343d2d898faa2911e` |
+| `WindsimPlus.FlowStudio.exe` | 49,582,128 字节 (47.3 MB) | `af4ebd504a25d6874632b484dfde6cfe5e206561b2fe1cd67b5ca59f7a59c9d5` |
 
 校验命令：
 ```powershell
